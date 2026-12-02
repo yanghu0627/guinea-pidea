@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en-ca">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | Guinea Pidea</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+      /* ===== base ===== */
+
+      html {
+        font-size: 16px;
+        background-color: #E6EECF;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #FFFDF4;
+        color: #44601F;
+        font-family: 'Montserrat', sans-serif;
+      }
+
+      p,
+      li {
+        font-size: 1em;
+        line-height: 1.65;
+      }
+
+      .container {
+        width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* ===== links ===== */
+
+      a:link {
+        color: #44601F;
+      }
+
+      a:visited {
+        color: #44601F;
+      }
+
+      /* AI-assisted (Claude):
+         Prompt: "How do I make the hover highlight a capsule shape
+         without the link text jumping?"
+         Used for: border-radius: 999px (capsule shape) and the
+         padding + negative margin that stops the text from moving. */
+      a:hover {
+        color: #44601F;
+        text-decoration: none;
+        background-color: #F5DD6B;
+        border-radius: 999px;
+        padding: 2px 10px;
+        margin: -2px -10px;
+      }
+
+      a:active {
+        color: #44601F;
+        opacity: 0.6;
+      }
+
+      /* ===== hero ===== */
+
+      .hero {
+        height: 700px;
+        box-sizing: border-box;
+        background-color: #FFFDF4;
+        background-image: url("hero-grid.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      /* ===== nav ===== */
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 36px;
+        margin-bottom: 72px;
+        background-color: #E6EECF;
+        border: 2px solid #44601F;
+        border-top: none;
+        border-radius: 0 0 28px 28px;
+      }
+
+      .logo {
+        font-family: 'Schoolbell', cursive;
+        font-size: 2em;
+        text-decoration: none;
+      }
+
+      .logo:hover {
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        font-size: 1.125em;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .nav-links a.current {
+        font-weight: 700;
+      }
+
+      /* ===== hero row ===== */
+
+      .hero-row {
+        display: grid;
+        grid-template-columns: 486px 420px;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .text-card {
+        background-color: #FFFDF4;
+        border-radius: 32px;
+        padding: 44px 38px;
+      }
+
+      .kicker {
+        font-family: 'Schoolbell', cursive;
+        font-size: 1.875em;
+        line-height: 1;
+        margin: 0;
+      }
+
+      h1 {
+        font-family: 'Schoolbell', cursive;
+        font-weight: 400;
+        font-size: 7em;
+        line-height: 0.95;
+        margin: 14px 0;
+      }
+
+      .intro {
+        max-width: 380px;
+        margin: 0;
+      }
+
+      /* ===== hero art ===== */
+
+      .art {
+        position: relative;
+        height: 480px;
+      }
+
+      .circle {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background-color: #E6EECF;
+      }
+
+      .hero-pig {
+        position: absolute;
+        left: -13px;
+        top: 121px;
+      }
+
+      .icon-bubble {
+        position: absolute;
+        left: 35px;
+        top: 384px;
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background-color: #FFFDF4;
+        box-shadow: 0 6px 18px rgba(68, 96, 31, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* AI-assisted debugging (Claude):
+         Prompt: "Why did my sticker turn into a circle after I made it a capsule?"
+         Claude explained the absolutely positioned text was wrapping onto two lines
+         because it ran out of room inside .art, and suggested white-space: nowrap.
+         Reference: https://www.w3schools.com/cssref/pr_text_white-space.php */
+      .sticker {
+        position: absolute;
+        right: 3px;
+        top: 87px;
+        margin: 0;
+        padding: 2px 12px;
+        border-radius: 999px;
+        background-color: #FFFDF4;
+        box-shadow: 0 6px 18px rgba(68, 96, 31, 0.15);
+        font-family: 'Schoolbell', cursive;
+        font-size: 1.875em;
+        white-space: nowrap;
+        transform: rotate(8deg);
+      }
+
+      /* ===== split ===== */
+
+      .split {
+        padding-top: 112px;
+      }
+
+      .split-row {
+        display: grid;
+        grid-template-columns: 588px 486px;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .split-img {
+        display: block;
+        border-radius: 24px;
+        object-fit: cover;
+      }
+
+      h2 {
+        font-family: 'Schoolbell', cursive;
+        font-weight: 400;
+        font-size: 3em;
+        line-height: 1.05;
+        margin: 0 0 20px;
+      }
+
+      .split-text p {
+        margin: 0 0 12px;
+      }
+
+      .split-row.reverse {
+        grid-template-columns: 486px 588px;
+      }
+
+      .paintings-wrap {
+        position: relative;
+      }
+
+      .frame {
+        display: flex;
+        gap: 12px;
+        padding: 12px;
+        background-color: #44601F;
+        border-radius: 24px;
+      }
+
+      /* AI-assisted debugging (Claude):
+         Prompt: "Why do the rounded corners on my paintings look
+         square after I scaled the image?"
+         Claude explained some browsers stop clipping a transformed
+         image to its parent's border-radius, and suggested
+         isolation: isolate on the parent span. */
+      .painting {
+        display: block;
+        overflow: hidden;
+        border-radius: 16px;
+        isolation: isolate;
+      }
+
+      .painting img {
+        display: block;
+        object-fit: cover;
+      }
+      /* AI-assisted (Claude):
+         Prompt: "How do I zoom into the guinea pig in a painting on hover?"
+         Used for: object-position to shift which part of the painting
+         shows in the frame, transform-origin to set the zoom point on the
+         guinea pig, and wrapping each image in a span with overflow: hidden
+         so the zoomed image stays inside its frame. I added the small
+         default scale(1.15) myself to crop the portrait a little closer. */
+      .painting-1 img {
+        object-position: 65% center;
+        transform-origin: 50% 100%;
+        transform: scale(1.15);
+      }
+
+      .painting-2 img {
+        transform-origin: 50% 60%;
+      }
+
+      .note-hover {
+        left: 937px;
+        top: -95px;
+      }
+
+      .arrow-hover {
+        left: 844px;
+        top: -113px;
+      }
+
+      /* ===== band ===== */
+
+      .band {
+        margin-top: 112px;
+        padding: 112px 0;
+        background-color: #E6EECF;
+      }
+
+      .band-title {
+        position: relative;
+        margin-bottom: 48px;
+      }
+
+      .title-line {
+        margin: 0;
+        font-family: 'Schoolbell', cursive;
+        font-size: 7em;
+        line-height: 0.95;
+        display: flex;
+        align-items: flex-end;
+        gap: 20px;
+      }
+
+      .line-right {
+        justify-content: flex-end;
+      }
+
+      .sticker-true {
+        background-color: #F5DD6B;
+        right: 0;
+        top: 0;
+      }
+
+            .pill {
+        position: relative;
+        display: block;
+        width: 240px;
+        height: 155px;
+      }
+
+      .pill-bg {
+        position: absolute;
+        left: 0;
+        top: 55px;
+        width: 240px;
+        height: 100px;
+        background-color: #F5DD6B;
+        border-radius: 999px;
+      }
+
+      .pill img {
+        position: absolute;
+        left: -6px;
+        top: 7px;
+      }
+
+      .facts-row {
+        display: grid;
+        grid-template-columns: 384px 384px 384px;
+        justify-content: space-between;
+        text-align: center;
+      }
+
+      .fact img {
+        display: block;
+        margin: 0 auto;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .fact p {
+        margin: 0;
+      }
+
+      .painting:hover img {
+        transform: scale(2.5);
+      }
+
+      /* ===== hand-written notes ===== */
+
+      .hand-note {
+        position: absolute;
+        margin: 0;
+        font-family: 'Schoolbell', cursive;
+        font-size: 1.875em;
+        line-height: 1;
+        white-space: nowrap;
+        transform: rotate(-8deg);
+      }
+
+      .hand-arrow {
+        position: absolute;
+      }
+
+      .hand-note.note-hover {
+        transform: rotate(8deg);
+      }
+
+      h3 {
+        font-family: 'Schoolbell', cursive;
+        font-weight: 400;
+        font-size: 2em;
+        line-height: 1.05;
+        margin: 16px 0 6px;
+      }
+
+      /* ===== notes ===== */
+
+      .note-text {
+        font-family: 'Schoolbell', cursive;
+        font-size: 1.625em;
+        line-height: 1.3;
+        margin: 0;
+      }
+
+      .highlight {
+        background-color: #F5DD6B;
+        border-radius: 999px;
+        padding: 0 8px;
+      }
+
+      .note {
+        background-color: #E6EECF;
+        border-radius: 0 48px 0 0;
+        padding: 32px;
+        outline: 2px dashed #44601F;
+        outline-offset: -12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+      }
+      
+            .note-remember {
+        margin-top: 20px;
+      }
+
+      /* ===== footer ===== */
+
+      .footer {
+        margin-top: 216px;
+        background-color: #E6EECF;
+        border-top: 2px solid #44601F;
+      }
+
+      .footer-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 40px 0;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .footer-links a {
+        font-size: 1.125em;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .credit {
+        margin: 0;
+        text-align: right;
+      }
+
+      .credit a {
+        font-style: italic;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+        text-decoration: underline;
+      }
+
+      .arrow {
+        display: inline-block;
+      }
+
+      /* AI-assisted (Claude):
+         Prompt: "How do I make the email link's arrow move forward on hover,
+         with the underline running under the arrow too?"
+         Used for: wrapping the arrow in a span with display: inline-block
+         so transform works, using border-bottom instead of text-decoration
+         so the line stays still under the moving arrow, and resetting
+         border-radius so the line doesn't curve. */
+      .credit a:hover {
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        text-decoration: none;
+        border-bottom: 1px solid #44601F;
+      }
+
+      .credit a:hover .arrow {
+        transform: translateX(4px);
+      }
+
+      .footer-pig {
+        position: absolute;
+        right: 0;
+        top: -112px;
+      }
+
+      .bye {
+        position: absolute;
+        right: 70px;
+        top: -150px;
+        transform: rotate(-8deg);
+      }
+
+      .paw {
+        position: absolute;
+        transform: rotate(90deg);
+      }
+
+      .paw-1 {
+        left: 1028px;
+        top: -38px;
+        opacity: 0.7;
+      }
+
+      .paw-2 {
+        left: 982px;
+        top: -28px;
+        opacity: 0.58;
+      }
+
+      .paw-3 {
+        left: 936px;
+        top: -38px;
+        opacity: 0.46;
+      }
+
+      .paw-4 {
+        left: 890px;
+        top: -28px;
+        opacity: 0.34;
+      }
+
+      .paw-5 {
+        left: 844px;
+        top: -38px;
+        opacity: 0.22;
+      }
+
+      .paw-6 {
+        left: 798px;
+        top: -28px;
+        opacity: 0.16;
+      }
+
+      .paw-7 {
+        left: 752px;
+        top: -38px;
+        opacity: 0.12;
+      }
+
+      .paw-8 {
+        left: 706px;
+        top: -28px;
+        opacity: 0.08;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="hero">
+      <div class="container">
+
+        <nav class="nav">
+          <a class="logo" href="index.html">Guinea Pidea</a>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a class="current" href="history.html">History</a></li>
+            <li><a href="breeds.html">Breeds</a></li>
+            <li><a href="care.html">Care</a></li>
+          </ul>
+        </nav>
+        <div class="hero-row">
+
+          <div class="text-card">
+            <p class="kicker">Where it all started</p>
+
+            <h1>History</h1>
+            <p class="intro">Guinea pigs have lived alongside people for thousands of years, starting high in the Andes&nbsp;mountains.</p>
+
+          </div>
+
+          <div class="art">
+            <div class="circle"></div>
+            <img class="hero-pig" src="hero-history-pig.png" width="480" height="297" alt="Two guinea pigs resting side by side">
+            <div class="icon-bubble">
+              <img src="icon-mountain-history.svg" width="64" height="64" alt="">
+            </div>
+            <p class="sticker">Andes born</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="container split-row">
+
+        <img class="split-img" src="history-andes.jpeg" width="588" height="412" alt="A wild guinea pig sitting among rocks and dry grass in the Andes">
+
+        <div class="split-text">
+          <h2>Born in the Andes</h2>
+          <p>Wild guinea pigs lived high in the mountains of South America. Thousands of years ago, people there began keeping them at home, where they scurried around the kitchen floor and became part of everyday life and celebrations.</p>
+          <p>In Peru, they're still called <em>cuy</em>.</p>
+        </div>
+
+      </div>
+    </section>
+    <section class="split">
+      <div class="container split-row reverse paintings-wrap">
+
+        <p class="hand-note note-hover">Hover to find the pig!</p>
+        <img class="hand-arrow arrow-hover" src="shared-arrow-2.svg" width="96" height="80" alt="">
+
+        <div class="split-text">
+          <h2>Picture perfect</h2>
+          <p><strong>England, 1500s.</strong> European traders carried guinea pigs home on their ships. They became fashionable pets and even posed in family portraits.</p>
+          <p><strong>Peru, 1700s.</strong> A painter in Cusco put a local favourite on the table of a Last Supper scene. Can you spot the guinea pig?</p>
+        </div>
+
+        <div class="frame">
+          <span class="painting painting-1">
+            <img src="history-painting-elizabethan.jpg" width="220" height="276" alt="A 1500s portrait of a girl holding a small guinea pig">
+          </span>
+          <span class="painting painting-2">
+            <img src="history-painting-last-supper.jpg" width="332" height="276" alt="A Last Supper painting from Cusco with a roasted guinea pig on the table">
+          </span>
+        </div>
+
+      </div>
+    </section>
+    <section class="band">
+      <div class="container">
+
+        <div class="band-title">
+          <p class="title-line">
+            Guinea
+            <span class="pill">
+              <span class="pill-bg"></span>
+                            <img src="history-pill-pig.png" width="275" height="155" alt="A guinea pig peeking out of a yellow capsule">
+            </span>
+          </p>
+          <p class="title-line line-right">save the world</p>
+          <p class="sticker sticker-true">It's true!</p>
+        </div>
+
+        <div class="facts-row">
+          <div class="fact">
+            <img src="history-vitamin-orange.jpeg" width="220" height="220" alt="Orange slices arranged in the shape of a C">
+            <h3>Just like us</h3>
+            <p>Like people, they can't make<br>their own vitamin C.</p>
+          </div>
+          <div class="fact">
+            <img src="history-microscope.jpeg" width="220" height="220" alt="A guinea pig next to a microscope in a lab">
+            <h3>1907</h3>
+            <p>Studying them helped lead<br>to the discovery of vitamin C.</p>
+          </div>
+          <div class="fact">
+            <img src="history-new-word.jpeg" width="220" height="220" alt="A guinea pig sitting in a red toy airplane">
+            <h3>A new word</h3>
+            <p>"Guinea pig" now means<br>the one who tries first.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="split">
+      <div class="container split-row">
+
+        <img class="split-img" src="history-home.jpeg" width="588" height="412" alt="A child smiling nose to nose with a fluffy guinea pig">
+
+        <div class="split-text">
+          <h2>Home for good</h2>
+          <p>After thousands of years living with people, pet guinea pigs are fully domesticated.</p>
+          <p>A pet guinea pig left outside couldn't survive. It depends on us&nbsp;completely.</p>
+
+          <div class="note note-remember">
+            <p class="kicker">Remember</p>
+            <p class="note-text">Never set a pet guinea pig "free" outdoors. If you can't keep one, contact&nbsp;a&nbsp;local animal&nbsp;rescue.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <a class="logo" href="index.html">Guinea Pidea</a>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="breeds.html">Breeds</a></li>
+          <li><a href="care.html">Care</a></li>
+        </ul>
+        <p class="credit">
+          © 2026 Yang Hu<br>
+          <a href="mailto:y546hu@uwaterloo.ca">Say hi by email <span class="arrow">→</span></a>
+        </p>
+        <img class="footer-pig" src="shared-footer-pig.png" width="130" height="117" alt="">
+        <p class="kicker bye">Bye~</p>
+
+        <img class="paw paw-1" src="footer-paw.svg" width="22" height="22" alt="">
+        <img class="paw paw-2" src="footer-paw.svg" width="22" height="22" alt="">
+        <img class="paw paw-3" src="footer-paw.svg" width="22" height="22" alt="">
+        <img class="paw paw-4" src="footer-paw.svg" width="22" height="22" alt="">
+        <img class="paw paw-5" src="footer-paw.svg" width="22" height="22" alt="">
+        <img class="paw paw-6" src="footer-paw.svg" width="22" height="22" alt="">
+        <img class="paw paw-7" src="footer-paw.svg" width="22" height="22" alt="">
+        <img class="paw paw-8" src="footer-paw.svg" width="22" height="22" alt="">
+      </div>
+    </footer>
+  </body>
+</html>
