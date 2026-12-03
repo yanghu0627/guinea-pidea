@@ -224,6 +224,7 @@
         justify-content: space-between;
         row-gap: 64px;
         text-align: center;
+        position: relative;
       }
 
       .breed-art {
@@ -238,13 +239,6 @@
         width: 220px;
         height: 220px;
         border-radius: 50%;
-      }
-
-      .yellow {
-        background-color: #F5DD6B;
-      }
-
-      .green {
         background-color: #E6EECF;
       }
 
@@ -264,7 +258,7 @@
         margin: 0;
       }
 
-            /* ===== banner ===== */
+      /* ===== banner ===== */
 
       .banner-wrap {
         padding-top: 112px;
@@ -292,12 +286,13 @@
         font-size: 0.875em;
       }
 
-          .banner-pigs {
+      .banner-pigs {
         position: absolute;
         left: 50px;
         top: -41px;
       }
-            .banner-button {
+
+      .banner-button {
         padding: 12px 24px;
         border-radius: 999px;
         background-color: #F5DD6B;
@@ -317,6 +312,7 @@
       .banner-button:hover .arrow {
         transform: translateX(4px);
       }
+
       /* ===== headings ===== */
 
       h2 {
@@ -334,8 +330,8 @@
         line-height: 1.05;
         margin: 16px 0 6px;
       }
-      
-            /* ===== did you know ===== */
+
+      /* ===== did you know ===== */
 
       .duo {
         padding-top: 112px;
@@ -390,6 +386,45 @@
         flex-direction: column;
         justify-content: center;
         gap: 6px;
+      }
+
+      /* ===== hand-written notes ===== */
+
+      .hand-note {
+        position: absolute;
+        margin: 0;
+        font-family: 'Schoolbell', cursive;
+        font-size: 1.875em;
+        line-height: 1;
+        white-space: nowrap;
+        transform: rotate(-8deg);
+      }
+
+      .hand-arrow {
+        position: absolute;
+      }
+
+      .note-popcorn {
+        left: 379px;
+        top: -98px;
+        width: 116px;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .arrow-popcorn {
+        left: 490px;
+        top: -93px;
+      }
+
+      /* ===== breed hover: popcorn ===== */
+
+      .breed:hover .breed-art img {
+        transform: translateY(-14px);
+      }
+
+      .breed:hover .breed-circle {
+        background-color: #F5DD6B;
       }
 
       /* ===== footer ===== */
@@ -571,9 +606,12 @@
     <section class="breeds">
       <div class="container breed-grid">
 
+        <p class="hand-note note-popcorn">Hover to make us popcorn!</p>
+        <img class="hand-arrow arrow-popcorn" src="shared-arrow-5.svg" width="120" height="80" alt="">
+
         <div class="breed">
           <div class="breed-art">
-            <div class="breed-circle yellow"></div>
+            <div class="breed-circle"></div>
             <img class="pig-abyssinian" src="breed-abyssinian.png" width="250" height="204" alt="An Abyssinian guinea pig with swirly black and white fur">
           </div>
           <h3>Abyssinian</h3>
@@ -582,7 +620,7 @@
 
         <div class="breed">
           <div class="breed-art">
-            <div class="breed-circle green"></div>
+            <div class="breed-circle"></div>
             <img class="pig-american" src="breed-american.png" width="250" height="157" alt="An American guinea pig with short, smooth tricolour fur">
           </div>
           <h3>American</h3>
@@ -591,7 +629,7 @@
 
         <div class="breed">
           <div class="breed-art">
-            <div class="breed-circle yellow"></div>
+            <div class="breed-circle"></div>
             <img class="pig-teddy" src="breed-teddy.png" width="250" height="141" alt="A Teddy guinea pig with short, dense fur">
           </div>
           <h3>Teddy</h3>
@@ -600,7 +638,7 @@
 
         <div class="breed">
           <div class="breed-art">
-            <div class="breed-circle green"></div>
+            <div class="breed-circle"></div>
             <img class="pig-peruvian" src="breed-peruvian.png" width="250" height="143" alt="A Peruvian guinea pig with very long hair covering its face">
           </div>
           <h3>Peruvian</h3>
@@ -609,7 +647,7 @@
 
         <div class="breed">
           <div class="breed-art">
-            <div class="breed-circle yellow"></div>
+            <div class="breed-circle"></div>
             <img class="pig-silkie" src="breed-silkie.png" width="250" height="165" alt="A Silkie guinea pig with long, smooth hair swept back">
           </div>
           <h3>Silkie</h3>
@@ -618,7 +656,7 @@
 
         <div class="breed">
           <div class="breed-art">
-            <div class="breed-circle green"></div>
+            <div class="breed-circle"></div>
             <img class="pig-texel" src="breed-texel.png" width="250" height="147" alt="A Texel guinea pig with long, curly ringlets">
           </div>
           <h3>Texel</h3>
@@ -627,22 +665,23 @@
 
       </div>
     </section>
-        <section class="banner-wrap">
+
+    <section class="banner-wrap">
       <div class="container banner">
 
-                <img class="banner-pigs" src="breeds-banner-pigs.png" width="240" height="128" alt="Two guinea pigs peeking over the banner">
+        <img class="banner-pigs" src="breeds-banner-pigs.png" width="240" height="128" alt="Two guinea pigs peeking over the banner">
 
         <div class="banner-text">
           <h3>Want to meet all 13?</h3>
           <p>See the full list from the <em>American Cavy Breeders Association</em>.</p>
         </div>
 
-               <a class="banner-button" href="https://www.acbaonline.com/" target="_blank">Visit ACBA <span class="arrow">→</span></a>
+        <a class="banner-button" href="https://www.acbaonline.com/" target="_blank">Visit ACBA <span class="arrow">→</span></a>
 
       </div>
     </section>
-    
-        <section class="duo">
+
+    <section class="duo">
       <div class="container duo-row">
 
         <div class="box">
