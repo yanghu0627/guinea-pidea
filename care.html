@@ -150,7 +150,7 @@
         margin: 14px 0;
       }
 
-            .intro {
+      .intro {
         max-width: 410px;
         margin: 0;
       }
@@ -211,6 +211,7 @@
         white-space: nowrap;
         transform: rotate(8deg);
       }
+
       /* ===== trio ===== */
 
       .trio {
@@ -229,9 +230,9 @@
         margin: 0 auto;
         border-radius: 50%;
         object-fit: cover;
-        
       }
-            /* AI-assisted (Claude):
+
+      /* AI-assisted (Claude):
          Same technique as the History paintings: object-position shifts
          which part of the photo shows inside the circle, so the guinea
          pigs sit more centred. */
@@ -242,8 +243,8 @@
       .trio-item p {
         margin: 0;
       }
-      
-            /* ===== split ===== */
+
+      /* ===== split ===== */
 
       .split {
         padding-top: 112px;
@@ -261,8 +262,8 @@
         border-radius: 24px;
         object-fit: cover;
       }
-      
-            /* ===== today's menu ===== */
+
+      /* ===== today's menu ===== */
 
       .menu-wrap {
         position: relative;
@@ -286,7 +287,7 @@
       .menu-box {
         box-sizing: border-box;
         height: 104px;
-        display: flex;
+        display: none;
         align-items: center;
         padding: 0 24px;
         border: 2px solid #44601F;
@@ -305,17 +306,13 @@
         padding-left: 20px;
       }
 
-      .menu-hint {
-        margin: 0;
-        font-family: 'Schoolbell', cursive;
-        font-size: 1.5em;
-      }
-            /* AI-assisted (Claude):
+      /* AI-assisted (Claude):
          Prompt: "How can a button show different content when clicked,
          using only HTML and CSS?"
          Used for: :target on two empty spans (#yes, #no) placed before
          the buttons, and the ~ sibling selector so the selected span can
-         change both the button colour and which list shows in the box. */
+         change both the button colour and which list shows in the box,
+         and display to keep the box hidden until a button is clicked. */
       .menu-btn:hover {
         background-color: #F5DD6B;
         padding: 12px 24px;
@@ -332,13 +329,82 @@
       }
 
       #no:target ~ .menu-box .list-no {
-        display: block;
+        display: grid;
       }
 
-      #yes:target ~ .menu-box .menu-hint,
-      #no:target ~ .menu-box .menu-hint {
-        display: none;
+      #yes:target ~ .menu-box,
+      #no:target ~ .menu-box {
+        display: flex;
       }
+
+      /* ===== a piggy's week ===== */
+
+      .band {
+        margin-top: 112px;
+        padding: 112px 0;
+        background-color: #E6EECF;
+      }
+
+      .split-row.reverse {
+        grid-template-columns: 486px 588px;
+      }
+
+      .table-wrap {
+        border: 2px solid #44601F;
+        border-radius: 24px;
+        overflow: hidden;
+        background-color: #FFFDF4;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      /* AI-assisted debugging (Claude):
+         Prompt: "Why are my table columns and row heights different
+         from my Figma mockup?"
+         Claude explained the cells had the same padding on both sides,
+         so the right column was narrower than in Figma, and the header
+         cells used different line heights. It suggested splitting the
+         padding per column (16px left on the first column, 24px gap on
+         the second) and setting line-height: normal on the header. */
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        padding: 12px 0 12px 16px;
+        font-size: 1.125em;
+        font-weight: 600;
+        line-height: normal;
+      }
+
+      td,
+      .col-what {
+        padding: 12px 16px 12px 24px;
+        font-size: 1em;
+        line-height: 1.65;
+      }
+
+      .col-what {
+        font-size: 1.125em;
+        line-height: normal;
+      }
+
+      thead th {
+        background-color: #F5DD6B;
+      }
+
+      tbody th {
+        width: 164px;
+      }
+
+      tbody tr {
+        border-top: 2px solid #44601F;
+      }
+
       /* ===== headings ===== */
 
       h2 {
@@ -355,6 +421,10 @@
         font-size: 2em;
         line-height: 1.05;
         margin: 16px 0 6px;
+      }
+
+      .menu-wrap h2 {
+        margin-bottom: 32px;
       }
 
       /* ===== notes ===== */
@@ -392,6 +462,25 @@
 
       .hand-arrow {
         position: absolute;
+      }
+
+      .note-pick {
+        left: 409px;
+        top: 49px;
+      }
+
+      .hand-note.note-pick {
+        transform: rotate(8deg);
+      }
+
+      /* AI-assisted (Claude):
+         Prompt: "How do I mirror the arrow in CSS?"
+         Used for: adding scaleY(-1) after rotate() to mirror the arrow
+         so it matches the Figma mockup. */
+      .arrow-pick {
+        left: 298px;
+        top: 35px;
+        transform: rotate(160deg) scaleY(-1);
       }
 
       /* ===== footer ===== */
@@ -570,11 +659,11 @@
       </div>
     </section>
 
-        <section class="trio">
+    <section class="trio">
       <div class="container trio-row">
 
         <div class="trio-item">
-                    <img class="photo-food" src="care-food.jpeg" width="220" height="220" alt="Two guinea pigs eating from a bowl of pellets">
+          <img class="photo-food" src="care-food.jpeg" width="220" height="220" alt="Two guinea pigs eating from a bowl of pellets">
           <h3>Food</h3>
           <p>Hay, veggies and clean water.<br>They need vitamin C from food.</p>
         </div>
@@ -588,7 +677,6 @@
         <div class="trio-item">
           <img src="care-friends.jpeg" width="220" height="220" alt="A big guinea pig giving a little one a ride on a cushion">
           <h3>Friends</h3>
-           <h3>Friends</h3>
           <p>They're herd animals.<br>Always keep at least two.</p>
         </div>
 
@@ -601,7 +689,6 @@
         <img class="split-img" src="care-menu.jpeg" width="588" height="412" alt="A guinea pig eating a slice of carrot next to cucumber and lettuce">
 
         <div class="split-text menu-wrap">
-          
           <h2>Today's menu</h2>
 
           <p class="hand-note note-pick">Pick one!</p>
@@ -622,13 +709,59 @@
               <li>Bell peppers</li>
               <li>Cilantro and parsley</li>
             </ul>
-            <p class="menu-list list-no">Chocolate, onions and garlic, iceberg lettuce, junk food.</p>
-            <p class="menu-hint">Pick one to see the list</p>
+            <ul class="menu-list list-no">
+              <li>Chocolate</li>
+              <li>Iceberg lettuce</li>
+              <li>Onions and garlic</li>
+              <li>Junk food</li>
+            </ul>
           </div>
         </div>
 
       </div>
     </section>
+
+    <section class="band">
+      <div class="container split-row reverse">
+
+        <div class="split-text week-wrap">
+          <h2>A piggy's week</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">When</th>
+                  <th scope="col" class="col-what">What to do</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Every day</th>
+                  <td>Top up hay and water, serve fresh veggies, spot-clean the bedding, floor time and cuddles</td>
+                </tr>
+                <tr>
+                  <th scope="row">Every week</th>
+                  <td>Full cage clean, weigh your piggy, brush long-haired breeds</td>
+                </tr>
+                <tr>
+                  <th scope="row">Every month</th>
+                  <td>Trim nails, add a new toy or&nbsp;tunnel</td>
+                </tr>
+                <tr>
+                  <th scope="row">Every year</th>
+                  <td>Vet check-up</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <img class="split-img" src="care-cage.jpeg" width="588" height="432" alt="Two guinea pigs standing on a log in front of a wooden hideout">
+
+      </div>
+    </section>
+
     <footer class="footer">
       <div class="container footer-row">
         <div>
