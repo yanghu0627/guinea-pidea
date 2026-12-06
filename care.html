@@ -268,7 +268,8 @@
       .menu-wrap {
         position: relative;
       }
-           /* AI-assisted debugging (Claude):
+
+      /* AI-assisted debugging (Claude):
          Prompt: "Why does the page jump to the buttons when I click Yes or No?"
          Claude explained the browser scrolls to the :target element, and
          suggested moving the empty spans up with position: absolute so the
@@ -329,21 +330,21 @@
         margin: 0;
       }
 
-      #yes:target ~ .menu-buttons .btn-yes,
-      #no:target ~ .menu-buttons .btn-no {
+      #yes:target~.menu-buttons .btn-yes,
+      #no:target~.menu-buttons .btn-no {
         background-color: #F5DD6B;
       }
 
-      #yes:target ~ .menu-box .list-yes {
+      #yes:target~.menu-box .list-yes {
         display: grid;
       }
 
-      #no:target ~ .menu-box .list-no {
+      #no:target~.menu-box .list-no {
         display: grid;
       }
 
-      #yes:target ~ .menu-box,
-      #no:target ~ .menu-box {
+      #yes:target~.menu-box,
+      #no:target~.menu-box {
         display: flex;
       }
 
@@ -370,6 +371,7 @@
         width: 100%;
         border-collapse: collapse;
       }
+
       /* AI-assisted debugging (Claude):
          Prompt: "Why are my table columns and row heights different
          from my Figma mockup?"
@@ -413,6 +415,125 @@
 
       tbody tr {
         border-top: 2px solid #44601F;
+      }
+
+      /* ===== quiz ===== */
+
+      .quiz {
+        padding-top: 112px;
+      }
+
+      .quiz h2 {
+        margin-bottom: 32px;
+      }
+
+      .quiz-row {
+        display: grid;
+        grid-template-columns: 784px 384px;
+        justify-content: space-between;
+        counter-reset: score;
+      }
+
+      .options {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        font-size: 1.125em;
+        cursor: pointer;
+      }
+
+      .option:hover {
+        background-color: #E6EECF;
+      }
+
+      /* AI-assisted (Claude):
+         Prompt: "How can I make custom checkboxes that count the score
+         using only HTML and CSS?"
+         Used for: appearance: none to remove the default checkbox look,
+         :checked with ::after to show a yellow box with a tick,
+         input:checked + span to make the ticked sentence bold, and a CSS
+         counter (counter-reset, counter-increment, counter()) to show
+         how many boxes are ticked. */
+      .option input {
+        appearance: none;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        border: 2px solid #44601F;
+        border-radius: 6px;
+        background-color: #FFFDF4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .option input:checked {
+        background-color: #F5DD6B;
+        counter-increment: score;
+      }
+
+      .option input:checked::after {
+        content: "✓";
+        font-size: 16px;
+        font-weight: 700;
+        color: #44601F;
+      }
+
+      .option input:checked+span {
+        font-weight: 600;
+      }
+
+      .note-dark {
+        padding: 32px;
+        border-radius: 0 48px 0 0;
+        outline: 2px dashed #FFFDF4;
+        outline-offset: -12px;
+        background-color: #44601F;
+        color: #FFFDF4;
+      }
+
+      .note-dark img {
+        display: block;
+        margin: 0 auto 16px;
+        border: 2px solid #FFFDF4;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .note-dark p {
+        margin: 0 0 8px;
+      }
+
+      .note-dark strong {
+        font-weight: 600;
+      }
+
+      .score-label {
+        font-family: 'Schoolbell', cursive;
+        font-size: 1.5em;
+        line-height: 1;
+      }
+
+      .score {
+        font-family: 'Schoolbell', cursive;
+        font-size: 3em;
+        line-height: 1.2;
+      }
+
+      .score::before {
+        content: counter(score) "/8";
       }
 
       /* ===== headings ===== */
@@ -491,6 +612,21 @@
         left: 298px;
         top: 35px;
         transform: rotate(160deg) scaleY(-1);
+      }
+
+      .arrow-tick {
+        left: 489px;
+        top: 5px;
+        transform: rotate(180deg);
+      }
+
+      .note-tick {
+        left: 574px;
+        top: 8px;
+      }
+
+      .hand-note.note-tick {
+        transform: rotate(8deg);
       }
 
       /* ===== footer ===== */
@@ -769,6 +905,38 @@
 
         <img class="split-img" src="care-cage.jpeg" width="588" height="432" alt="Two guinea pigs standing on a log in front of a wooden hideout">
 
+      </div>
+    </section>
+
+    <section class="quiz">
+      <div class="container">
+        <h2>Are you piggy-ready?</h2>
+
+        <div class="quiz-row">
+
+          <div class="options">
+            <label class="option"><input type="checkbox"><span>I can keep at least two guinea pigs together.</span></label>
+            <label class="option"><input type="checkbox"><span>I'm ready to care for them for 5 to 7 years or more.</span></label>
+            <label class="option"><input type="checkbox"><span>I have time every day to feed, clean and play with them.</span></label>
+            <label class="option"><input type="checkbox"><span>I have room indoors for a big enclosure.</span></label>
+            <label class="option"><input type="checkbox"><span>I can pay for hay, fresh veggies and vet visits.</span></label>
+            <label class="option"><input type="checkbox"><span>I'm okay with a little noise and some mess.</span></label>
+            <label class="option"><input type="checkbox"><span>Someone can look after them when I travel.</span></label>
+            <label class="option"><input type="checkbox"><span>Nobody at home is allergic to guinea pigs or hay.</span></label>
+
+            <img class="hand-arrow arrow-tick" src="shared-arrow-4.svg" width="84" height="40" alt="">
+            <p class="hand-note note-tick">Tick the true ones!</p>
+          </div>
+
+          <div class="note-dark">
+            <img src="care-ready.jpeg" width="220" height="220" alt="Two guinea pigs sitting on the grass">
+            <p class="score-label">Your score</p>
+            <p class="score"></p>
+            <p><strong>6 or more?</strong> You might be ready for a guinea pig!</p>
+            <p><strong>Fewer than 6?</strong> Maybe not yet, and that's okay.</p>
+          </div>
+
+        </div>
       </div>
     </section>
 
