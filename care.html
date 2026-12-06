@@ -268,6 +268,16 @@
       .menu-wrap {
         position: relative;
       }
+           /* AI-assisted debugging (Claude):
+         Prompt: "Why does the page jump to the buttons when I click Yes or No?"
+         Claude explained the browser scrolls to the :target element, and
+         suggested moving the empty spans up with position: absolute so the
+         page lands above the photo instead of cutting it off. */
+      #yes,
+      #no {
+        position: absolute;
+        top: -150px;
+      }
 
       .menu-buttons {
         display: flex;
