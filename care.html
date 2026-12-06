@@ -460,8 +460,7 @@
          Prompt: "How can I make custom checkboxes that count the score
          using only HTML and CSS?"
          Used for: appearance: none to remove the default checkbox look,
-         :checked with ::after to show a yellow box with a tick,
-         input:checked + span to make the ticked sentence bold, and a CSS
+         :checked with ::after to show a yellow box with a tick, and a CSS
          counter (counter-reset, counter-increment, counter()) to show
          how many boxes are ticked. */
       .option input {
@@ -491,7 +490,7 @@
         color: #44601F;
       }
 
-      .option input:checked+span {
+      .must {
         font-weight: 600;
       }
 
@@ -915,9 +914,9 @@
         <div class="quiz-row">
 
           <div class="options">
-            <label class="option"><input type="checkbox"><span>I can keep at least two guinea pigs together.</span></label>
-            <label class="option"><input type="checkbox"><span>I'm ready to care for them for 5 to 7 years or more.</span></label>
-            <label class="option"><input type="checkbox"><span>I have time every day to feed, clean and play with them.</span></label>
+            <label class="option"><input type="checkbox"><span class="must">I can keep at least two guinea pigs together.</span></label>
+            <label class="option"><input type="checkbox"><span class="must">I'm ready to care for them for 5 to 7 years or more.</span></label>
+            <label class="option"><input type="checkbox"><span class="must">I have time every day to feed, clean and play with them.</span></label>
             <label class="option"><input type="checkbox"><span>I have room indoors for a big enclosure.</span></label>
             <label class="option"><input type="checkbox"><span>I can pay for hay, fresh veggies and vet visits.</span></label>
             <label class="option"><input type="checkbox"><span>I'm okay with a little noise and some mess.</span></label>
