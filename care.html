@@ -64,6 +64,16 @@
         opacity: 0.6;
       }
 
+      /* AI-assisted (Claude):
+         Prompt: "How do I show a clear outline when someone uses the
+         keyboard to move through my page?"
+         Used for: :focus-visible, which only shows the outline when
+         using the keyboard (Tab), not when clicking with a mouse. */
+      :focus-visible {
+        outline: 3px solid #44601F;
+        outline-offset: 3px;
+      }
+
       /* ===== hero ===== */
 
       .hero {

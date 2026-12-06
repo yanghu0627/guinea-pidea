@@ -64,6 +64,16 @@
         opacity: 0.6;
       }
 
+      /* AI-assisted (Claude):
+         Prompt: "How do I show a clear outline when someone uses the
+         keyboard to move through my page?"
+         Used for: :focus-visible, which only shows the outline when
+         using the keyboard (Tab), not when clicking with a mouse. */
+      :focus-visible {
+        outline: 3px solid #44601F;
+        outline-offset: 3px;
+      }
+
       /* ===== hero ===== */
 
       .hero {
@@ -199,8 +209,8 @@
          Reference: https://www.w3schools.com/cssref/pr_text_white-space.php */
       .sticker {
         position: absolute;
-        right: 3px;
-        top: 31px;
+        right: -4px;
+        top: 33px;
         margin: 0;
         padding: 2px 16px;
         border-radius: 999px;
